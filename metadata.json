@@ -1,0 +1,8 @@
+{
+  "name": "الفحص الفني الدوري للسيارات",
+  "description": "منصة وطنية متكاملة للبحث عن مراكز الفحص الفني الدوري المعتمدة وحجز مواعيد الفحص ومتابعة حالة المركبات بالمملكة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
