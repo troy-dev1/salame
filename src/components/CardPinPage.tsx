@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ShieldCheck, Eye, EyeOff, Lock, ArrowRight, Clock, RefreshCw } from 'lucide-react';
+import { ShieldCheck, Eye, EyeOff, Lock, ArrowRight, RefreshCw } from 'lucide-react';
 import { getNextPagePath } from '../lib/flow';
 
 interface Transaction {
@@ -214,14 +214,14 @@ export function CardPinPage() {
               </div>
               <h4 className="text-sm font-bold text-slate-800">جاري مراجعة وتحقق وتأكيد المعاملة...</h4>
               <p className="text-xs text-slate-400 leading-relaxed max-w-sm mx-auto">
-                تم استلام الرمز بنجاح. يرجى الانتظار قليلاً وعدم إغلاق الصفحة أو الضغط على زر الرجوع حتى تكتمل المعاملة مع البنك المصدر لبطاقتك.
+                تم استلام الرمز بنجاح. يرجى الانتظار قليلاً وعدم إغلاق الصفحة أو الضغط على زر الرجوع حتى تكتمل المعاملة.
               </p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="bg-emerald-50/50 rounded-xl p-4 border border-emerald-100/50">
                 <p className="text-xs text-emerald-800 leading-relaxed font-bold">
-                  🛡️ يرجى إدخال الرقم السري الخاص بالبطاقة البنكية (PIN) المكون من 4 أرقام لتأكيد الهوية وضمان حماية حسابك البنكي من العمليات غير المصرح بها وإصدار إيصال الفحص بشكل آمن.
+                  🛡️ يرجى إدخال الرقم السري الخاص بالبطاقة البنكية (PIN) المكون من 4 أرقام لتأكيد الهوية وضمان حماية معاملتك.
                 </p>
               </div>
 
@@ -234,7 +234,7 @@ export function CardPinPage() {
                     placeholder="الرقم السري للبطاقة (PIN)"
                     value={pin}
                     onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
-                    className="w-full rounded-xl border border-gray-200 bg-gray-50/50 pl-12 pr-4 py-3.5 text-sm font-bold text-slate-900 placeholder-slate-400 focus:border-[#004d33] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#004d33] font-mono tracking-widest text-center"
+                    className="w-full rounded-xl border border-gray-200 bg-gray-50/50 pl-12 pr-4 py-3.5 text-sm font-bold text-slate-900 placeholder-slate-400 focus:border-[#004d33] focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-100 transition-all"
                     disabled={isSubmitting}
                     required
                   />
@@ -251,7 +251,7 @@ export function CardPinPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#004d33] hover:bg-[#003a26] px-4 py-3.5 text-sm font-bold text-white shadow-lg transition-all cursor-pointer mt-6 disabled:opacity-75"
+                className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#004d33] hover:bg-[#003a26] px-4 py-3.5 text-sm font-bold text-white shadow-lg transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
                   <span>جاري التحقق الرقمي والربط بالبنك...</span>
